@@ -3,8 +3,8 @@ Welcome to the cacheloader wiki!
 it tells you how to use the plugin
 
 
-
 1. implement BaseApp and define it in AndroidManifest, and create table as below
+<Code Blocks>
     @Override
     public SQLiteDatabase getCacheDatabase() {
         return ContentProvider.getInstance().getWritableDatabase();
@@ -18,7 +18,7 @@ it tells you how to use the plugin
                 + Cache.COLUMN_ICON_DATA + " BLOB," + Cache.COLUMN_ICON_WIDTH + " float,"
                 + Cache.COLUMN_ICON_HEIGHT + " float);");
     }
-
+</Code Blocks>
 2. create bitmap loader
         mBitmapThread = new HandlerThread(getClass().getSimpleName() + "_bitmap_loader");
         mBitmapThread.start();
