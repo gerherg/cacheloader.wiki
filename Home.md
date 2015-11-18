@@ -9,6 +9,7 @@ it tells you how to use the plugin
     public SQLiteDatabase getCacheDatabase() {
         return ContentProvider.getInstance().getWritableDatabase();
     }
+
     private void createTables(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE " + Cache.TABLE_CACHE + "(" + BaseColumns._ID
                 + " INTEGER PRIMARY KEY," + Cache.COLUMN_CACHE_URL + " text,"
