@@ -1,4 +1,7 @@
 Welcome to the cacheloader wiki!
+
+it tells you how to use the plugin
+
 1. implement BaseApp and define it in AndroidManifest, and create table as below
 
     @Override
