@@ -2,14 +2,13 @@ Welcome to the cacheloader wiki!
 
 it tells you how to use the plugin
 
-1. implement BaseApp and define it in AndroidManifest, and create table as below
 
+
+1. implement BaseApp and define it in AndroidManifest, and create table as below
     @Override
     public SQLiteDatabase getCacheDatabase() {
         return ContentProvider.getInstance().getWritableDatabase();
     }
-
-
     private void createTables(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE " + Cache.TABLE_CACHE + "(" + BaseColumns._ID
                 + " INTEGER PRIMARY KEY," + Cache.COLUMN_CACHE_URL + " text,"
@@ -21,7 +20,6 @@ it tells you how to use the plugin
     }
 
 2. create bitmap loader
-
         mBitmapThread = new HandlerThread(getClass().getSimpleName() + "_bitmap_loader");
         mBitmapThread.start();
         mCacheLoader = new BitmapLoader(new LoaderConfiguration().setThread(mBitmapThread)
@@ -29,11 +27,10 @@ it tells you how to use the plugin
                 .setThreadPoolSize(20));
 
 3. load bitmap
-
-                mCacheLoader.execute(url,
-                        new LoaderOption().setWidth(imageView.getWidth())
-                                .setHeight(imageView.getHeight()).setRoundPx(roundPx),
-                        new Handler(Looper.getMainLooper()) {
+        mCacheLoader.execute(url,
+                new LoaderOption().setWidth(imageView.getWidth())
+                        .setHeight(imageView.getHeight()).setRoundPx(roundPx),
+                new Handler(Looper.getMainLooper()) {
                     @Override
                     public void handleMessage(Message msg) {
                         AsyncResult result = (AsyncResult) msg.obj;
